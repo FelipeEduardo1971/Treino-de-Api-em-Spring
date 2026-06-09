@@ -28,7 +28,8 @@ public class EmpresaService {
     Endereco endereco = enderecoRepository.findById(idEndereco).orElse(null);
     List<Empresa> empresas = empresaRepository.findAllByEndereco(endereco, sort);
     String lowerCaseQuery = query.toLowerCase();
-    return empresas.stream().filter(empresasResponse ->{boolean matches = empresasResponse.getNomeEmpresa().toLowerCase().contains(lowerCaseQuery);
+    
+    return empresas.stream().filter(empresasResponse ->{boolean matches = empresasResponse.getRazaoSocial().toLowerCase().contains(lowerCaseQuery);
       return matches;
     }).map(empresasResponse -> new EmpresaResponse(empresasResponse.getIdEmpresa(), empresasResponse.getRazaoSocial(), empresasResponse.getNomeFantasia(), empresasResponse.getCnpj(), empresasResponse.getTelefoneEmpresa(), empresasResponse.getEmailEmpresa())).collect(Collectors.toList());
   } 
