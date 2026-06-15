@@ -13,6 +13,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity
 public class Empresa {
 
   @Id
@@ -41,7 +42,7 @@ public class Empresa {
 
   @ManyToOne
   @JoinColumn(name = "idEndereco", nullable = false)
-  private Endereco enderecoEmpresa;
+  private Endereco endereco;
 
   @Column(nullable = false, updatable = false)
   private LocalDateTime dtRecord;

@@ -2,6 +2,7 @@ package com.example.treino.models;
 
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 
 import jakarta.persistence.*;
 import jakarta.persistence.ManyToMany;
@@ -43,8 +44,11 @@ public class Pessoa {
   private String email;
 
   @ManyToMany
-  @JoinColumn(name = "idEndereco", nullable = false)
-  private Endereco endereco;
+  @JoinTable(name = "enderecoPessoa", 
+    joinColumns = {@JoinColumn(name = "pessoa_id")},
+    inverseJoinColumns = {@JoinColumn(name = "endereco_id")}
+  )
+  private List<Endereco> endereco;
 
   @Column(nullable = false, updatable = false)
   private LocalDateTime dtRecord;

@@ -34,5 +34,8 @@ public class CidadeService {
     }).map(cidadesResponse -> new CidadeResponse(cidadesResponse.getIdCidade(), cidadesResponse.getNomeCidade(), cidadesResponse.getCdIbge())).collect(Collectors.toList());
   }
 
+  public Cidade getId(Long id){
+    return cidadeRepository.findById(id).orElse(null);
+  }
 
 }

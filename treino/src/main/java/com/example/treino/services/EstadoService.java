@@ -14,7 +14,7 @@ import com.example.treino.repositories.EstadoRepository;
 import com.example.treino.repositories.PaisRepository;
 
 @Service
-public class EstadoServices {
+public class EstadoService {
 
   @Autowired
   private EstadoRepository estadoRepository;

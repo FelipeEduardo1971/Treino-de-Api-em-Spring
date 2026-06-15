@@ -28,7 +28,7 @@ public class Estado {
   private String siglaEstado;
   @ManyToOne
   @JoinColumn(name="idPais", nullable=false)
-  private Pais paisEstado;
+  private Pais pais;
   @Column(nullable = false, updatable = false)
   private LocalDateTime dtRecord;
   @Column(nullable = false)

@@ -9,11 +9,12 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class EnderecoResponse {
+public class EnderecoRequest {
   private Long idEndereco;
   private String logradouro;
   private int numero;
   private String complemento;
   private String bairro;
   private String cep;
+  private Long cidadeId;
 }
