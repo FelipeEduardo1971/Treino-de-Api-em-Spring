@@ -19,18 +19,22 @@ public class EmpresaService {
   @Autowired
   private EmpresaRepository empresaRepository;
 
-  @Autowired
-  private EnderecoRepository enderecoRepository;
+  public Empresa getId(Long id){
+    return empresaRepository.findById(id).orElse(null);
+  }
 
-  public List<EmpresaResponse> get(String query, Long idEndereco){
-    
-    Sort sort = Sort.by(Sort.Direction.ASC, "razaoSocial");
-    Endereco endereco = enderecoRepository.findById(idEndereco).orElse(null);
-    List<Empresa> empresas = empresaRepository.findAllByEndereco(endereco, sort);
-    String lowerCaseQuery = query.toLowerCase();
-    
-    return empresas.stream().filter(empresasResponse ->{boolean matches = empresasResponse.getRazaoSocial().toLowerCase().contains(lowerCaseQuery);
-      return matches;
-    }).map(empresasResponse -> new EmpresaResponse(empresasResponse.getIdEmpresa(), empresasResponse.getRazaoSocial(), empresasResponse.getNomeFantasia(), empresasResponse.getCnpj(), empresasResponse.getTelefoneEmpresa(), empresasResponse.getEmailEmpresa())).collect(Collectors.toList());
-  } 
+  public boolean getCnpj(String cnpj){
+    return empresaRepository.existsByCnpj(cnpj);
+  }
+
+  public String put(Empresa empresa){
+
+    try{
+      empresaRepository.save(empresa);
+      return "Empresa atualizada com sucesso";
+    }catch(Exception e){
+      return "Erro ao atualizar empresa";
+    }
+  }
+
 }

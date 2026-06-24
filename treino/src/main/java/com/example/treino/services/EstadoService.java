@@ -22,6 +22,10 @@ public class EstadoService {
   @Autowired
   private PaisRepository paisRepository;
 
+  public Estado getId(Long id){
+    return estadoRepository.findById(id).orElse(null);
+  }
+
   public List<EstadoResponse> get(String query, Long idPais){
     Sort sort = Sort.by(Sort.Direction.ASC, "nomeEstado");
     Pais pais = paisRepository.findById(idPais).orElse(null);

@@ -15,8 +15,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.treino.dto.endereco.PaisResponse;
+import com.example.treino.models.Pais;
 import com.example.treino.services.PaisService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
@@ -49,4 +51,19 @@ public class PaisController {
     return ResponseEntity.ok(paisResponses);
   }
   
+
+  @GetMapping("get/{id}")
+  @Operation(summary = "Busca de pais", description = "Encontra as paiss salva no banco de dados")
+  @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "Consulta realizada com sucesso", content = @Content(mediaType = "application/json")),
+    @ApiResponse(responseCode = "404", description = "Nenhuma pais encontrada", content = @Content(mediaType = "application/json"))
+  })
+  public ResponseEntity<Pais> getId(@PathVariable Long id) {
+      Pais pais = paisService.getId(id);
+
+      if(pais != null){
+        return ResponseEntity.ok(pais);
+      }else{
+        return ResponseEntity.notFound().build();
+      }
+  }
 }
